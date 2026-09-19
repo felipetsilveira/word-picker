@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { items } from './objects-list'
+import paperBackground from './assets/paper.png'
 
 type Item = (typeof items.value)[number]
 
@@ -13,22 +14,50 @@ function pickItem() {
 </script>
 
 <template>
-  <main>
-    <h1>O que vou desenhar?</h1>
+  <main :style="{ backgroundImage: `url(${paperBackground})` }">
+    <div>
+      <h1>O que vou desenhar?</h1>
 
-    <button type="button" @click="pickItem">O que vou desenhar?</button>
+      <button type="button" @click="pickItem">Quero uma sugestão</button>
 
-    <section v-if="selectedItem" aria-live="polite">
-      <h2>{{ selectedItem.name }}</h2>
-    </section>
+      <section v-if="selectedItem" aria-live="polite">
+        <h2>{{ selectedItem.name }}</h2>
+      </section>
+    </div>
   </main>
 </template>
 
 <style scoped>
 main {
+  min-height: 100vh;
   width: min(800px, 90%);
-  margin: 40px auto;
+  margin: 0 auto;
+  padding: 40px;
   font-family: Arial, sans-serif;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  @media (max-width: 600px) {
+    background-size: contain;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 9rem 0rem 0rem 2rem;
+
+    @media (max-width: 600px) {
+      margin: unset;
+    }
+  }
+
+  section {
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    transform: translateY(0);
+  }
 }
 
 ul {
@@ -46,6 +75,10 @@ li {
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 8px;
+}
+
+h1 {
+  text-align: center;
 }
 
 h2 {
