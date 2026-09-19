@@ -39,6 +39,7 @@ main {
 
   @media (max-width: 600px) {
     background-size: contain;
+    width: unset;
   }
 
   div {
