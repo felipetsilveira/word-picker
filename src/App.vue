@@ -1,15 +1,25 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { items } from './objects-list'
+import { actions, characters } from './scenes-list'
 import paperBackground from './assets/paper.png'
 
-type Item = (typeof items.value)[number]
-
-const selectedItem = ref<Item | null>(null)
+const selectedSuggestion = ref<string | null>(null)
+const checked = ref(false)
 
 function pickItem() {
+  if (checked.value) {
+    const characterIndex = Math.floor(Math.random() * characters.value.length)
+    const actionIndex = Math.floor(Math.random() * actions.value.length)
+    const character = characters.value[characterIndex]
+    const action = actions.value[actionIndex]
+
+    selectedSuggestion.value = character && action ? `${character.name} ${action.name}` : null
+    return
+  }
+
   const randomIndex = Math.floor(Math.random() * items.value.length)
-  selectedItem.value = items.value[randomIndex] ?? null
+  selectedSuggestion.value = items.value[randomIndex]?.name ?? null
 }
 </script>
 
@@ -20,8 +30,11 @@ function pickItem() {
 
       <button type="button" @click="pickItem">Quero uma sugestão</button>
 
-      <section v-if="selectedItem" aria-live="polite">
-        <h2>{{ selectedItem.name }}</h2>
+      <input type="checkbox" id="scene-mode" v-model="checked" />
+      <label for="scene-mode">Modo cena</label>
+
+      <section v-if="selectedSuggestion" aria-live="polite">
+        <h2>{{ selectedSuggestion }}</h2>
       </section>
     </div>
   </main>
