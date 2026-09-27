@@ -111,42 +111,42 @@ export const characters = ref<Item[]>([
 export const actions = ref<Item[]>([
   {
     id: 1,
-    name: 'Correndo',
+    name: 'correndo',
   },
   {
     id: 2,
-    name: 'Pulando',
+    name: 'pulando',
   },
   {
     id: 3,
-    name: 'Nadando',
+    name: 'nadando',
   },
   {
     id: 4,
-    name: 'Voando',
+    name: 'voando',
   },
   {
     id: 5,
-    name: 'Dormindo',
+    name: 'dormindo',
   },
   {
     id: 6,
-    name: 'Comendo',
+    name: 'comendo',
   },
   {
     id: 7,
-    name: 'Bebendo',
+    name: 'bebendo',
   },
   {
     id: 8,
-    name: 'Falando',
+    name: 'falando',
   },
   {
     id: 9,
-    name: 'Escrevendo',
+    name: 'escrevendo',
   },
   {
     id: 10,
-    name: 'Lendo',
+    name: 'lendo',
   },
 ])
