@@ -1,14 +1,32 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { items } from './objects-list'
+import { actions, characters } from './scenes-list'
 import paperBackground from './assets/paper.png'
 
 type Item = (typeof items.value)[number]
 
 const selectedItem = ref<Item | null>(null)
+const selectedScene = ref<string | null>(null)
+const sceneMode = ref(false)
 const selectionKey = ref(0)
 
 function pickItem() {
+  selectionKey.value++
+
+  if (sceneMode.value) {
+    if (!characters.value.length || !actions.value.length) return
+
+    const characterIndex = Math.floor(Math.random() * characters.value.length)
+    const actionIndex = Math.floor(Math.random() * actions.value.length)
+    const character = characters.value[characterIndex]
+    const action = actions.value[actionIndex]
+
+    selectedScene.value = character && action ? `${character.name} ${action.name}` : null
+    selectedItem.value = null
+    return
+  }
+
   if (!items.value.length) return
 
   let randomIndex = Math.floor(Math.random() * items.value.length)
@@ -20,7 +38,12 @@ function pickItem() {
   }
 
   selectedItem.value = items.value[randomIndex] ?? null
-  selectionKey.value++
+  selectedScene.value = null
+}
+
+function toggleMode() {
+  selectedItem.value = null
+  selectedScene.value = null
 }
 </script>
 
@@ -33,23 +56,41 @@ function pickItem() {
         <p>Deixe o sorteio escolher seu próximo desenho.</p>
       </div>
 
-      <section class="result" :class="{ 'has-result': selectedItem }" aria-live="polite">
+      <label class="mode-switch">
+        <input v-model="sceneMode" type="checkbox" @change="toggleMode" />
+        <span class="switch-track" aria-hidden="true">
+          <span class="switch-thumb"></span>
+        </span>
+        <span>Modo cena</span>
+      </label>
+
+      <section
+        class="result"
+        :class="{ 'has-result': selectedItem || selectedScene }"
+        aria-live="polite"
+      >
         <template v-if="selectedItem">
           <span class="result-label">Sua sugestão é</span>
           <h2 :key="selectionKey">{{ selectedItem.name }}</h2>
         </template>
+        <template v-else-if="selectedScene">
+          <span class="result-label">Sua cena é</span>
+          <h2 :key="selectionKey">{{ selectedScene }}</h2>
+        </template>
         <template v-else>
           <span class="pencil-icon" aria-hidden="true">✎</span>
-          <p>Sorteie uma ideia para começar</p>
+          <p>{{ sceneMode ? 'Sorteie uma cena para começar' : 'Sorteie uma ideia para começar' }}</p>
         </template>
       </section>
 
       <button type="button" @click="pickItem">
         <span aria-hidden="true">✦</span>
-        {{ selectedItem ? 'Sortear outro' : 'Quero uma sugestão' }}
+        {{ selectedItem || selectedScene ? 'Sortear outro' : 'Quero uma sugestão' }}
       </button>
 
-      <span class="item-count">{{ items.length }} objetos disponíveis</span>
+      <span class="item-count">
+        {{ sceneMode ? `${characters.length} personagens + ${actions.length} ações` : `${items.length} objetos disponíveis` }}
+      </span>
     </div>
   </main>
 </template>
@@ -80,7 +121,7 @@ main {
 }
 
 .heading {
-  margin-bottom: 34px;
+  margin-bottom: 20px;
 }
 
 .eyebrow {
@@ -106,6 +147,56 @@ h1 {
   margin-top: 14px;
   color: #718096;
   font-size: 1rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.mode-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #b9c4cf;
+  transition: background 180ms ease;
+}
+
+.switch-thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 6px rgba(47, 64, 87, 0.22);
+  transition: transform 180ms ease;
+}
+
+.mode-switch input:checked + .switch-track {
+  background: var(--coral);
+}
+
+.mode-switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(20px);
+}
+
+.mode-switch input:focus-visible + .switch-track {
+  outline: 3px solid rgba(94, 120, 149, 0.35);
+  outline-offset: 3px;
 }
 
 .result {
@@ -225,7 +316,7 @@ button:focus-visible {
   }
 
   .heading {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
 
   .heading p {
