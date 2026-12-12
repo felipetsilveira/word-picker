@@ -1,47 +1,45 @@
-# word-picker
+# Word Picker
 
-This template should help get you started developing with Vue 3 in Vite.
+O Word Picker é um projeto criado para ajudar artistas e iniciantes a ter ideias de desenhos.
 
-## Recommended IDE Setup
+A aplicação sorteia sugestões para desbloquear a criatividade e incentivar a prática do desenho. O usuário pode sortear um objeto ou ativar o modo cena para combinar um personagem ou animal com uma ação.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Funcionalidades
 
-## Recommended Browser Setup
+- Sorteio de objetos para servir como tema de desenho
+- Modo cena com combinações de personagens e ações
+- Mais de 100 objetos disponíveis
+- Interface simples para sortear novas ideias rapidamente
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tecnologias
 
-## Type Support for `.vue` Imports in TS
+- Vue 3
+- TypeScript
+- Vite
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Como executar o projeto
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Instale as dependências:
 
 ```sh
-yarn
+yarn install
 ```
 
-### Compile and Hot-Reload for Development
+Inicie o servidor de desenvolvimento:
 
 ```sh
 yarn dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Comandos disponíveis
+
+Verificação de tipos e compilação para produção:
 
 ```sh
 yarn build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+Execução dos linters:
 
 ```sh
 yarn lint
