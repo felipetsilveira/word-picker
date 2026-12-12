@@ -79,7 +79,9 @@ function toggleMode() {
         </template>
         <template v-else>
           <span class="pencil-icon" aria-hidden="true">✎</span>
-          <p>{{ sceneMode ? 'Sorteie uma cena para começar' : 'Sorteie uma ideia para começar' }}</p>
+          <p>
+            {{ sceneMode ? 'Sorteie uma cena para começar' : 'Sorteie uma ideia para começar' }}
+          </p>
         </template>
       </section>
 
@@ -89,7 +91,11 @@ function toggleMode() {
       </button>
 
       <span class="item-count">
-        {{ sceneMode ? `${characters.length} personagens + ${actions.length} ações` : `${items.length} objetos disponíveis` }}
+        {{
+          sceneMode
+            ? `${characters.length} personagens + ${actions.length} ações`
+            : `${items.length} objetos disponíveis`
+        }}
       </span>
     </div>
   </main>
